@@ -1,0 +1,233 @@
+Script,Routine,Component,Runtime_flag,Event,Serial_port_value_new,Source,LSL_trigger_value_new
+Familiarisation,Instruct_welc,ins_welc,,Welcome instruction screen,1,script,FAM_WELC_INSTRUCT
+Familiarisation,Instruct_welc,key_resp_ins_welc,,,,,
+Familiarisation,Instruct_audio,ins_audio,,Audio check instructions,2,script,FAM_AUDIO_CHECK
+Familiarisation,Instruct_audio,key_resp_ins_audio,,,,,
+Familiarisation,Instruct_audio,audio_icon,,,,,
+Familiarisation,Instruct_audio,mic_icon,,,,,
+Familiarisation,Instruct_audio,volume_slider,,,,,
+Familiarisation,Instruct_audio,check_mic,,,,,
+Familiarisation,Instruct_audio,audio_label,,,,,
+Familiarisation,Instruct_audio,mic_label,,,,,
+Familiarisation,Instruct_audio,mic_ok_label,,,,,
+Familiarisation,Instruct_audio,mic_recording_msg,,,,,
+Familiarisation,Instruct_audio,mic_retry_msg,,,,,
+Familiarisation,Instruct_audio,,sound_tested,,,,
+Familiarisation,Instruct_audio,,mic_tested,,,,
+Familiarisation,Instruct_audio,,mic_check_passed,,,,
+Familiarisation,Instruct_audio,,mic_recording_msg,,,,
+Familiarisation,Instruct_audio,,mic_failed,,,,
+Familiarisation,Instruct_audio,test_keys,,,,,
+Familiarisation,Instruct_task,ins_task,,Task part explanation,3,script,FAM_TASK_INSTRUCT
+Familiarisation,Instruct_task,key_resp_ins_task,,,,,
+Familiarisation,Instruct_famil_p,ins_famil_p,,Familiarisation practice instructions,4,script,FAM_FAM_PRACTICE_INSTRUCT
+Familiarisation,Instruct_famil_p,key_resp_ins_famil_p,,,,,
+Familiarisation,Instruct_famil_p,title_ins_famil_p,,,,,
+Familiarisation,Famil_p,image_famil_p,,,,,
+Familiarisation,Famil_p,desc_famil_p,,,,,
+Familiarisation,Famil_p,fixation_famil_p,,,,,
+Familiarisation,Instruct_en_p,ins_en_p,,Encoding practice instructions,5,script,FAM_ENC_PRACTICE_INSTRUCT
+Familiarisation,Instruct_en_p,key_resp_ins_en_p,,,,,
+Familiarisation,Instruct_en_p,title_ins_en_p,,,,,
+Familiarisation,Encoding_p,fixation_en_p,,,,,
+Familiarisation,Encoding_p,word_en_p,,,,,
+Familiarisation,Encoding_p,sound_en_p,,,,,
+Familiarisation,Encoding_p,image_en_p,,,,,
+Familiarisation,Instruct_re_p,ins_re_p,,Retrieval practice instructions,6,script,FAM_RET_PRACTICE_INSTRUCT
+Familiarisation,Instruct_re_p,key_resp_ins_re_p,,,,,
+Familiarisation,Instruct_re_p,title_re_p,,,,,
+Familiarisation,Retrieval_p,fixation_re_p,,,,,
+Familiarisation,Retrieval_p,word_re_p,,,,,
+Familiarisation,Retrieval_p,sound_re_p,,,,,
+Familiarisation,Retrieval_p,old_text_p,,,,,
+Familiarisation,Retrieval_p,new_text_p,,,,,
+Familiarisation,Retrieval_p,key_resp_on_p,,,,,
+Familiarisation,Retrieval_p,timeout_text_on_p,,,,,
+Familiarisation,Retrieval_p,,on_timed_out_p,,,,
+Familiarisation,Retrieval_2_p,word_re_2_p,,,,,
+Familiarisation,Retrieval_2_p,object_text_p,,,,,
+Familiarisation,Retrieval_2_p,scene_text_p,,,,,
+Familiarisation,Retrieval_2_p,key_resp_so_p,,,,,
+Familiarisation,Retrieval_2_p,timeout_text_so_p,,,,,
+Familiarisation,Retrieval_2_p,,said_old_p,,,,
+Familiarisation,Retrieval_2_p,,so_timed_out_p,,,,
+Familiarisation,Confidence_p,slider_p,,,,,
+Familiarisation,Confidence_p,text_slider_p,,,,,
+Familiarisation,Confidence_p,key_resp_slider_p,,,,,
+Familiarisation,Confidence_p,timeout_text_slider_p,,,,,
+Familiarisation,Confidence_p,,said_old_p,,,,
+Familiarisation,Confidence_p,,retrieval_2_timed_out,,,,
+Familiarisation,Confidence_p,,conf_timed_out_p,,,,
+Familiarisation,Instruct_record_p,ins_record_p,,,,,
+Familiarisation,Instruct_record_p,key_resp_ins_record_p,,,,,
+Familiarisation,Instruct_record_p,title_ins_record_p,,,,,
+Familiarisation,Instruct_record_p,,instruct_record_shown,,,,
+Familiarisation,Record_p,title_record_p,,,,,
+Familiarisation,Record_p,text_record_p,,,,,
+Familiarisation,Record_p,mic_record_p,,,,,
+Familiarisation,Record_p,key_resp_record_p,,,,,
+Familiarisation,Record_p,timeout_text_record_p,,,,,
+Familiarisation,Record_p,,said_old_p,,,,
+Familiarisation,Record_p,,so_timed_out,,,,
+Familiarisation,Instruct_end_practice,ins_end_p,,,,,
+Familiarisation,Instruct_end_practice,key_response_ins_end_p,,,,,
+Familiarisation,Instruct_famil,ins_famil,,Real familiarisation instructions,7,script,FAM_FAM_INSTRUCT
+Familiarisation,Instruct_famil,key_resp_ins_famil,,,,,
+Familiarisation,Instruct_famil,title_ins_famil,,,,,
+Familiarisation,Familiarisation,fixation_famil,,Fixation cross before images in familiarisation,10,script,FAM_FAM_FIXATION
+Familiarisation,Familiarisation,image_famil,,Object shown during familiarisation,14,eeg_trig (familiarisation_all.xlsx),FAM_FAM_OBJECT_{images}
+Familiarisation,Familiarisation,image_famil,,Scene shown during familiarisation,15,eeg_trig (familiarisation_all.xlsx),FAM_FAM_SCENE_{images}
+Familiarisation,Familiarisation,desc_famil,,,,,
+Familiarisation,Instruct_end_famil,text_end_famil,,Task completion text,43,script,FAM_END
+Familiarisation,Instruct_end_famil,key_resp_end_famil,,,,,
+Encoding_Retrieval,Instruct_welc,ins_welc,,Welcome instruction screen,1,script,ENC_WELC_INSTRUCT
+Encoding_Retrieval,Instruct_welc,key_resp_ins_welc,,,,,
+Encoding_Retrieval,Instruct_audio,ins_audio,,Audio/mic check instructions,2,script,ENC_AUDIO_CHECK
+Encoding_Retrieval,Instruct_audio,key_resp_ins_audio,,,,,
+Encoding_Retrieval,Instruct_audio,audio_icon,,,,,
+Encoding_Retrieval,Instruct_audio,mic_icon,,,,,
+Encoding_Retrieval,Instruct_audio,volume_slider,,,,,
+Encoding_Retrieval,Instruct_audio,check_mic,,,,,
+Encoding_Retrieval,Instruct_audio,audio_label,,,,,
+Encoding_Retrieval,Instruct_audio,mic_label,,,,,
+Encoding_Retrieval,Instruct_audio,mic_ok_label,,,,,
+Encoding_Retrieval,Instruct_audio,mic_recording_msg,,,,,
+Encoding_Retrieval,Instruct_audio,mic_retry_msg,,,,,
+Encoding_Retrieval,Instruct_audio,,sound_tested,,,,
+Encoding_Retrieval,Instruct_audio,,mic_tested,,,,
+Encoding_Retrieval,Instruct_audio,,mic_check_passed,,,,
+Encoding_Retrieval,Instruct_audio,,mic_recording,,,,
+Encoding_Retrieval,Instruct_audio,,mic_failed,,,,
+Encoding_Retrieval,Instruct_audio,test_keys,,,,,
+Encoding_Retrieval,Instruct_en,ins_en,,Encoding instructions,8,script,ENC_INSTRUCT
+Encoding_Retrieval,Instruct_en,key_resp_ins_en,,,,,
+Encoding_Retrieval,Instruct_en,title_ins_en,,,,,
+Encoding_Retrieval,trial_counter_en,text_trial_en,,,51-80,trials_trig_enc (Encoding_1-4.xlsx),ENC_TRIAL_{trials_trig_enc}
+Encoding_Retrieval,Encoding,fixation_en,,Fixation cross before encoding,20,script,ENC_FIXATION
+Encoding_Retrieval,Encoding,sound_en,,,,,
+Encoding_Retrieval,Encoding,word_en,,,,,
+Encoding_Retrieval,Encoding,image_en,,Object displayed during encoding,24,eeg_trig_image (Encoding_1-4.xlsx),ENC_OBJECT_{images}_{word}
+Encoding_Retrieval,Encoding,image_en,,Scene displayed during encoding,25,eeg_trig_image (Encoding_1-4.xlsx),ENC_SCENE_{images}_{word}
+Encoding_Retrieval,Instruct_re,ins_re,,Retrieval instructions,9,script,RE_INSTRUCT_PRE
+Encoding_Retrieval,Instruct_re,key_resp_ins_re,,,,,
+Encoding_Retrieval,Instruct_re,title_ins_re,,,,,
+Encoding_Retrieval,trial_counter_re,text_trial_re,,,51-170,trials_trig (Encoding_1-4_old_new_words.xlsx),RE_TRIAL_PRE_{trials_trig}
+Encoding_Retrieval,Retrieval,fixation_re,,Fixation cross before retrieval,30,script,RE_FIXATION_PRE
+Encoding_Retrieval,Retrieval,right_text,,,,,
+Encoding_Retrieval,Retrieval,left_text,,,,,
+Encoding_Retrieval,Retrieval,word_re,,Object-associated word displayed,34,ques_trig  (Encoding_1-4_old_new_words.xlsx),RE_OBJECT_WORD_PRE_{word}
+Encoding_Retrieval,Retrieval,word_re,,Scene-associated word displayed,35,ques_trig  (Encoding_1-4_old_new_words.xlsx),RE_SCENE_WORD_PRE_{word}
+Encoding_Retrieval,Retrieval,word_re,,New word displayed,31,ques_trig  (Encoding_1-4_old_new_words.xlsx),RE_NEW_WORD_PRE_{word}
+Encoding_Retrieval,Retrieval,key_resp_on,,"Old/New response (Left, correct)",222,script,RE_ON_RESP_LEFT_CORRECT_PRE
+Encoding_Retrieval,Retrieval,key_resp_on,,"Old/New response (Left, incorrect)",221,script,RE_ON_RESP_LEFT_INCORRECT_PRE
+Encoding_Retrieval,Retrieval,key_resp_on,,"Old/New response (Right, correct)",224,script,RE_ON_RESP_RIGHT_CORRECT_PRE
+Encoding_Retrieval,Retrieval,key_resp_on,,"Old/New response (Right, incorrect)",223,script,RE_ON_RESP_LEFT_INCORRECT_PRE
+Encoding_Retrieval,Retrieval,sound_re,,,,,
+Encoding_Retrieval,Retrieval,timeout_text_on,,Timeout message for Old/New,46,script,RE_ON_RESP_TIMEOUT_PRE
+Encoding_Retrieval,Retrieval,,on_timed_out,,,,
+Encoding_Retrieval,Retrieval_2,word_re_2,,Object-associated word presented,44,ques_trig_sceobj  (Encoding_1-4_old_new_words.xlsx),RE_OBJECT_WORD_2_PRE_{word}
+Encoding_Retrieval,Retrieval_2,word_re_2,,Scene-associated word presented,45,ques_trig_sceobj  (Encoding_1-4_old_new_words.xlsx),RE_SCENE_WORD_2_PRE_{word}
+Encoding_Retrieval,Retrieval_2,word_re_2,,New word presented,41,ques_trig_sceobj  (Encoding_1-4_old_new_words.xlsx),RE_NEW_WORD_2_PRE_{word}
+Encoding_Retrieval,Retrieval_2,scene_text,,,,,
+Encoding_Retrieval,Retrieval_2,object_text,,,,,
+Encoding_Retrieval,Retrieval_2,key_resp_so,,Scene response (correct),226,script,RE_SCENE_RESP_CORRECT_PRE
+Encoding_Retrieval,Retrieval_2,key_resp_so,,Scene response (incorrect),225,script,RE_SCENE_RESP_INCORRECT_PRE
+Encoding_Retrieval,Retrieval_2,key_resp_so,,Object response (correct),228,script,RE_OBJECT_RESP_CORRECT_PRE
+Encoding_Retrieval,Retrieval_2,key_resp_so,,Object response (incorrect),227,script,RE_OBJECT_RESP_INCORRECT_PRE
+Encoding_Retrieval,Retrieval_2,timeout_text_so,,Timeout message for Scene/Object,47,script,RE_SO_RESP_TIMEOUT_PRE
+Encoding_Retrieval,Retrieval_2,,said_old,,,,
+Encoding_Retrieval,Retrieval_2,,so_timed_out,,,,
+Encoding_Retrieval,Confidence,slider,,,,,
+Encoding_Retrieval,Confidence,text_slider,,Confidence rating slider,50,script,CONFIDENCE_ONSET_PRE
+Encoding_Retrieval,Confidence,key_resp_slider,,Confidence key response 1,231,script,CONFIDENCE_RESP_1_PRE
+Encoding_Retrieval,Confidence,key_resp_slider,,Confidence key response 2,232,script,CONFIDENCE_RESP_2_PRE
+Encoding_Retrieval,Confidence,key_resp_slider,,Confidence key response 3,233,script,CONFIDENCE_RESP_3_PRE
+Encoding_Retrieval,Confidence,key_resp_slider,,Confidence key response 4,234,script,CONFIDENCE_RESP_4_PRE
+Encoding_Retrieval,Confidence,key_resp_slider,,Confidence key response 5,235,script,CONFIDENCE_RESP_5_PRE
+Encoding_Retrieval,Confidence,timeout_text_slider,,Timeout message for confidence,48,script,CONFIDENCE_RESP_TIMEOUT_PRE
+Encoding_Retrieval,Confidence,,said_old,,,,
+Encoding_Retrieval,Confidence,,so_timed_out,,,,
+Encoding_Retrieval,Confidence,,conf_timed_out,,,,
+Encoding_Retrieval,Record,title_record,,,,,
+Encoding_Retrieval,Record,text_record,,,,,
+Encoding_Retrieval,Record,mic_record,,,,,
+Encoding_Retrieval,Record,key_resp_record,,,,,
+Encoding_Retrieval,Record,timeout_text_record,,,,,
+Encoding_Retrieval,Record,,said_old,,,,
+Encoding_Retrieval,Record,,so_timed_out,,,,
+Encoding_Retrieval,Break,text_break,,Break between blocks,42,script,BREAK_BLOCK_PRE_{block_counter}
+Encoding_Retrieval,Break,key_resp_break,,,,,
+Encoding_Retrieval,Instruct_end_re_pre,text_end_re,,Task completion text,43,script,RE_END_PRE
+Encoding_Retrieval,Instruct_end_re_pre,key_resp_end_re,,,,,
+Retrieval,Instruct_welc,key_resp_ins_welc,,Welcome instruction screen,1,script,RE_INSTRUCT_POST
+Retrieval,Instruct_welc,ins_welc,,,,,
+Retrieval,Instruct_audio,ins_audio,,Audio/mic check instructions,2,script,RE_AUDIO_CHECK_POST
+Retrieval,Instruct_audio,key_resp_audio,,,,,
+Retrieval,Instruct_audio,audio_icon,,,,,
+Retrieval,Instruct_audio,mic_icon,,,,,
+Retrieval,Instruct_audio,volume_slider,,,,,
+Retrieval,Instruct_audio,check_mic,,,,,
+Retrieval,Instruct_audio,audio_label,,,,,
+Retrieval,Instruct_audio,mic_label,,,,,
+Retrieval,Instruct_audio,mic_ok_label,,,,,
+Retrieval,Instruct_audio,mic_recording_msg,,,,,
+Retrieval,Instruct_audio,mic_retry_msg,,,,,
+Retrieval,Instruct_audio,,sound_tested,,,,
+Retrieval,Instruct_audio,,mic_tested,,,,
+Retrieval,Instruct_audio,,mic_check_passed,,,,
+Retrieval,Instruct_audio,,mic_recording,,,,
+Retrieval,Instruct_audio,,mic_failed,,,,
+Retrieval,Instruct_audio,test_keys,,,,,
+Retrieval,Instruct_task,ins_re,,Task instructions,16,script,RE_TASK_INSTRUCT_POST
+Retrieval,Instruct_task,key_resp_ins_re,,,,,
+Retrieval,Instruct_block,ins_re_block,,Retrieval block instructions,17,script,RE_BLOCK_INSTRUCT_POST
+Retrieval,Instruct_block,key_resp_ins_re_block,,,,,
+Retrieval,Instruct_block,title_ins_re_block,,,,,
+Retrieval,trial_counter,trial_counter_re,,,51-170,trials_trig (Retrieval_1-4_old_new_words.xlsx),RE_TRIAL_POST_{trial_trig}
+Retrieval,Retrieval,fixation_re,,Fixation cross before retrieval,40,script,RE_FIXATION_POST
+Retrieval,Retrieval,right_text,,,,,
+Retrieval,Retrieval,left_text,,,,,
+Retrieval,Retrieval,word_re,,Object-associated word displayed,34,ques_trig (Retrieval_1-4_old_new_words.xlsx),RE_OBJECT_WORD_POST_{word}
+Retrieval,Retrieval,word_re,,Scene-associated word displayed,35,ques_trig (Retrieval_1-4_old_new_words.xlsx),RE_SCENE_WORD_POST_{word}
+Retrieval,Retrieval,word_re,,New word displayed,31,ques_trig (Retrieval_1-4_old_new_words.xlsx),RE_NEW_WORD_POST_{word}
+Retrieval,Retrieval,key_resp_on,,"Old/New response (Left, correct)",222,script,RE_ON_RESP_LEFT_CORRECT_POST
+Retrieval,Retrieval,key_resp_on,,"Old/New response (Left, incorrect)",221,script,RE_ON_RESP_LEFT_INCORRECT_POST
+Retrieval,Retrieval,key_resp_on,,"Old/New response (Right, correct)",224,script,RE_ON_RESP_RIGHT_CORRECT_POST
+Retrieval,Retrieval,key_resp_on,,"Old/New response (Right, incorrect)",223,script,RE_ON_RESP_LEFT_INCORRECT_POST
+Retrieval,Retrieval,sound_re,,,,,
+Retrieval,Retrieval,timeout_text_on,,Timeout message for Old/New,46,script,RE_ON_RESP_TIMEOUT_POST
+Retrieval,Retrieval,,on_timed_out,,,,
+Retrieval,Retrieval_2,word_re_2,,Object-associated word presented,44,ques_trig_sceobj (Retrieval_1-4_old_new_words.xlsx),RE_OBJECT_WORD_2_POST_{word}
+Retrieval,Retrieval_2,word_re_2,,Scene-associated word presented,45,ques_trig_sceobj (Retrieval_1-4_old_new_words.xlsx),RE_SCENE_WORD_2_POST_{word}
+Retrieval,Retrieval_2,word_re_2,,New word presented,41,ques_trig_sceobj (Retrieval_1-4_old_new_words.xlsx),RE_NEW_WORD_2_POST_{word}
+Retrieval,Retrieval_2,scene_text,,,,,
+Retrieval,Retrieval_2,object_text,,,,,
+Retrieval,Retrieval_2,key_resp_so,,Scene response (correct),226,script,RE_SCENE_RESP_CORRECT_POST
+Retrieval,Retrieval_2,key_resp_so,,Scene response (incorrect),225,script,RE_SCENE_RESP_INCORRECT_POST
+Retrieval,Retrieval_2,key_resp_so,,Object response (correct),228,script,RE_OBJECT_RESP_CORRECT_POST
+Retrieval,Retrieval_2,key_resp_so,,Object response (incorrect),227,script,RE_OBJECT_RESP_INCORRECT_POST
+Retrieval,Retrieval_2,timeout_text_so,,Timeout message for Scene/Object,47,script,RE_SO_RESP_TIMEOUT_POST
+Retrieval,Retrieval_2,,said_old,,,,
+Retrieval,Retrieval_2,,so_timed_out,,,,
+Retrieval,Confidence,slider,,,,,
+Retrieval,Confidence,text_slider,,Confidence rating slider,50,script,CONFIDENCE_ONSET_POST
+Retrieval,Confidence,key_resp_slider,,Confidence key response 1,231,script,CONFIDENCE_RESP_1_POST
+Retrieval,Confidence,key_resp_slider,,Confidence key response 2,232,script,CONFIDENCE_RESP_2_POST
+Retrieval,Confidence,key_resp_slider,,Confidence key response 3,233,script,CONFIDENCE_RESP_3_POST
+Retrieval,Confidence,key_resp_slider,,Confidence key response 4,234,script,CONFIDENCE_RESP_4_POST
+Retrieval,Confidence,key_resp_slider,,Confidence key response 5,235,script,CONFIDENCE_RESP_5_POST
+Retrieval,Confidence,timeout_text_slider,,Timeout message for confidence,48,script,CONFIDENCE_RESP_TIMEOUT_POST
+Retrieval,Confidence,,said_old,,,,
+Retrieval,Confidence,,so_timed_out,,,,
+Retrieval,Confidence,,conf_timed_out,,,,
+Retrieval,Record,title_record,,,,,
+Retrieval,Record,text_record,,,,,
+Retrieval,Record,mic_record,,,,,
+Retrieval,Record,key_resp_record,,,,,
+Retrieval,Record,timeout_text_record,,,,,
+Retrieval,Record,,said_old,,,,
+Retrieval,Record,,so_timed_out,,,,
+Retrieval,Break,text_break,,Break between blocks,42,script,BREAK_BLOCK_POST_{block_counter}
+Retrieval,Break,key_resp_break,,,,,
+Retrieval,Instruct_end_re_post,text_end_re,,Task completion text,43,script,RE_END_POST
+Retrieval,Instruct_end_re_post,key_resp_end_re,,,,,
