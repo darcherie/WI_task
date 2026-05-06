@@ -194,9 +194,27 @@ _kb_backend = 'ptb'  # Use PTB for all platforms
 defaultKeyboard = keyboard.Keyboard(backend=_kb_backend)
 devices = {'defaultKeyboard': defaultKeyboard}
 
-# --- Custom Sound class for Linux (uses sounddevice directly) ---
+# --- Output device enumeration ---
+def get_output_devices():
+    """Get list of available output devices (speakers/headphones)."""
+    devices = []
+    for i, dev in enumerate(sd.query_devices()):
+        if dev['max_output_channels'] > 0:
+            devices.append({
+                'index': i,  # sounddevice index
+                'name': dev['name'],
+                'sample_rate': int(dev['default_samplerate']),
+                'channels': dev['max_output_channels']
+            })
+    # Sort by name, then by sample rate (highest first) for duplicate names
+    devices.sort(key=lambda x: (x['name'].lower(), -x['sample_rate']))
+    return devices
+
+# Global variable for selected speaker device (set during audio check)
+selected_speaker_device = None
+
 class SoundDeviceSound:
-    """Sound wrapper that uses sounddevice directly to bypass PTB issues on Linux."""
+    """Sound wrapper that uses sounddevice directly for consistent device handling across platforms."""
     # PsychoPy status constants
     NOT_STARTED = 0
     STARTED = 1
@@ -204,7 +222,7 @@ class SoundDeviceSound:
     FINISHED = 3
     STOPPED = 4
     
-    def __init__(self, value=None, secs=1.0, stereo=True, hamming=False, volume=1.0, name='', autoLog=True):
+    def __init__(self, value=None, secs=1.0, stereo=True, hamming=False, volume=1.0, name='', autoLog=True, device=None):
         self.value = value
         self.secs = secs
         self.stereo = stereo
@@ -214,7 +232,14 @@ class SoundDeviceSound:
         self.autoLog = autoLog
         self._audio = None
         self._samplerate = 48000
-        self._device = sd.default.device[1]  # Use system default output
+        # Use provided device, or global selection, or system default
+        global selected_speaker_device
+        if device is not None:
+            self._device = device
+        elif selected_speaker_device is not None:
+            self._device = selected_speaker_device
+        else:
+            self._device = sd.default.device[1]  # System default output
         self._status = self.NOT_STARTED
         # Timing attributes for PsychoPy compatibility
         self.frameNStart = None
@@ -584,28 +609,17 @@ def setupDevices(expInfo, thisExp, win):
     # --- Setup speakers ---
     devices['sounds'] = {}
 
-    # Use sounddevice on Linux, PsychoPy Sound on other platforms
-    if sys.platform == 'linux':
-        print("Using sounddevice for audio (Linux compatibility)")
-        for i in range(1, 5):
-            name = f"sound_{i}"
-            devices['sounds'][name] = SoundDeviceSound(
-                value=None,
-                secs=-1,
-                stereo=True,
-                hamming=True,
-                autoLog=False
-            )
-    else:
-        for i in range(1, 5):
-            name = f"sound_{i}"
-            devices['sounds'][name] = sound.Sound(
-                value=None,
-                secs=-1,
-                stereo=True,
-                hamming=True,
-                autoLog=False
-            )
+    # Use SoundDeviceSound on all platforms for consistent device handling
+    print("Using sounddevice for audio playback")
+    for i in range(1, 5):
+        name = f"sound_{i}"
+        devices['sounds'][name] = SoundDeviceSound(
+            value=None,
+            secs=-1,
+            stereo=True,
+            hamming=True,
+            autoLog=False
+        )
 
     return devices
 
@@ -725,78 +739,112 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None, test=False):
     
     # --- Initialize components for Routine "Instruct_audio" ---
     ins_audio = visual.TextStim(win=win, name='ins_audio',
-        text='Before you start the session, please adjust the volume to a comfortable level. Press 1 to play a sound and use the left and right arrow keys to change the volume. Press 3 to test your microphone.\n\nIf the sound or microphone is not working, please inform the experimenter before moving on.\n\n If you can both hear and record successfully, press space to continue.',
+        text='Before you start the session, please select your speaker device and adjust the volume.\n\nUse UP/DOWN arrows to select speaker device.',
         font='Arial',
-        pos=(0, 0.15), draggable=False, height=0.05, wrapWidth=1.5, ori=0.0, 
+        pos=(0, 0.30), draggable=False, height=0.04, wrapWidth=1.5, ori=0.0, 
         color='white', colorSpace='rgb', opacity=None, 
         languageStyle='LTR',
         depth=0.0);
     key_resp_audio = keyboard.Keyboard(backend=_kb_backend)
     
+    # --- Speaker device selector ---
+    output_devices = get_output_devices()
+    current_device_idx = 0
+    
+    # Find default device in list
+    default_output = sd.default.device[1]
+    for i, dev in enumerate(output_devices):
+        if dev['index'] == default_output:
+            current_device_idx = i
+            break
+    
+    # Initialize selected device
+    global selected_speaker_device
+    selected_speaker_device = output_devices[current_device_idx]['index']
+    
+    # Device selector text (immediately after instructions)
+    device_text = visual.TextStim(win=win, name='device_text',
+        text=f"Speaker: {output_devices[current_device_idx]['name']} @ {output_devices[current_device_idx]['sample_rate']} Hz",
+        font='Arial',
+        pos=(0, 0.15), height=0.045, color='cyan',
+        alignText='center', depth=-1)
+
     # --- Sound/Microphone check icons ---
     icons_dir = os.path.join(project_root, 'icons')
     audio_icon = visual.ImageStim(
         win=win, name='audio_icon',
         image=os.path.join(icons_dir, 'audio.png'),
-        pos=(-0.30, -0.20), size=(0.12, 0.12),
+        pos=(-0.25, 0.0), size=(0.10, 0.10),
         ori=0.0, anchor='center',
-        opacity=1.0, depth=-1)
+        opacity=1.0, depth=-2)
     mic_icon = visual.ImageStim(
         win=win, name='mic_icon',
         image=os.path.join(icons_dir, 'microphone.png'),
-        pos=(0.30, -0.20), size=(0.12, 0.12),
+        pos=(0.25, 0.0), size=(0.10, 0.10),
         ori=0.0, anchor='center',
-        opacity=1.0, depth=-2)
+        opacity=1.0, depth=-3)
+    
+    # Labels for icons
+    audio_label = visual.TextStim(win=win, name='audio_label',
+        text='Press 1 to play a test sound', font='Arial',
+        pos=(-0.25, -0.08), height=0.035, color='white',
+        alignText='center', depth=-4)
+    mic_label = visual.TextStim(win=win, name='mic_label',
+        text='Press 3 to test the mic', font='Arial',
+        pos=(0.25, -0.08), height=0.035, color='white',
+        alignText='center', depth=-5)
     
     # Volume slider for audio (below audio icon)
     volume_slider = visual.Slider(win=win, name='volume_slider',
-        startValue=0.5, size=(0.20, 0.03), pos=(-0.30, -0.35),
+        startValue=0.5, size=(0.20, 0.03), pos=(-0.25, -0.15),
         style='rating', styleTweaks=(), 
         ticks=[0, 0.25, 0.5, 0.75, 1.0],
         labels=['-', '+'],
         granularity=0.25,
         color='white', fillColor='lightgray',
         font='Arial', labelHeight=0.025,
-        depth=-3, readOnly=True)
+        depth=-6, readOnly=True)
+    
+    # Volume instruction (centered below audio icon/slider)
+    volume_hint = visual.TextStim(win=win, name='volume_hint',
+        text='Press left/right arrow keys\nto change the volume',
+        font='Arial',
+        pos=(-0.25, -0.25), height=0.032, color='lightgray',
+        alignText='center', wrapWidth=0.4, depth=-7)
     
     # Check icon for mic only (below mic icon)
+    # Check icon for mic only (below mic status text)
     check_mic = visual.ImageStim(
         win=win, name='check_mic',
         image=os.path.join(icons_dir, 'check.png'),
-        pos=(0.30, -0.38), size=(0.08, 0.08),
+        pos=(0.25, -0.20), size=(0.06, 0.06),
         ori=0.0, anchor='center',
-        opacity=1.0, depth=-4)
-    
-    # Labels for icons
-    audio_label = visual.TextStim(win=win, name='audio_label',
-        text='Press 1 to test', font='Arial',
-        pos=(-0.30, -0.30), height=0.05, color='white',
-        alignText='center', depth=-5)
-    mic_label = visual.TextStim(win=win, name='mic_label',
-        text='Press 3 to test', font='Arial',
-        pos=(0.30, -0.30), height=0.05, color='white',
-        alignText='center', depth=-6)
-    
-    # Status messages for mic test
+        opacity=1.0, depth=-8)
+
+    # Status messages for mic test (below mic label)
     mic_ok_label = visual.TextStim(win=win, name='mic_ok_label',
         text='Mic OK', font='Arial',
-        pos=(0.30, -0.44), height=0.05, color='green',
-        alignText='center', depth=-8)
-    mic_recording_msg = visual.TextStim(win=win, name='mic_recording_msg',
-        text='Recording... Speak now!', font='Arial',
-        pos=(0.30, -0.36), height=0.05, color='yellow',
+        pos=(0.25, -0.14), height=0.04, color='lime',
         alignText='center', depth=-9)
-    mic_retry_msg = visual.TextStim(win=win, name='mic_retry_msg',
-        text='No sound detected. Press 3 to try again.', font='Arial',
-        pos=(0.30, -0.36), height=0.05, color='red',
+    mic_recording_msg = visual.TextStim(win=win, name='mic_recording_msg',
+        text='Recording...', font='Arial',
+        pos=(0.25, -0.14), height=0.04, color='yellow',
         alignText='center', depth=-10)
+    mic_retry_msg = visual.TextStim(win=win, name='mic_retry_msg',
+        text='No sound detected.\nPress 3 to retry.', font='Arial',
+        pos=(0.25, -0.14), height=0.035, color='red',
+        alignText='center', depth=-11)
+
+    # Continue instruction at bottom
+    continue_text = visual.TextStim(win=win, name='continue_text',
+        text='Press space to continue when ready.',
+        font='Arial',
+        pos=(0, -0.36), height=0.04, color='white',
+        alignText='center', depth=-12)
     
-    # Test sound (beep tone) - use SoundDeviceSound on Linux for PipeWire compatibility
-    if sys.platform == 'linux':
-        test_sound = SoundDeviceSound(value='A', secs=0.5, volume=0.5)
-        test_sound.setSound('A')  # Initialize the tone
-    else:
-        test_sound = sound.Sound(value='A', secs=0.5, volume=0.5)
+    # Test sound (beep tone) - use SoundDeviceSound on all platforms
+    test_sound = SoundDeviceSound(value='A', secs=0.5, volume=0.5)
+    test_sound.setSound('A')  # Initialize the tone
     
     # State tracking for sound/mic check
     sound_tested = False
@@ -1200,7 +1248,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None, test=False):
     # create an object to store info about Routine Instruct_audio
     Instruct_audio = data.Routine(
         name='Instruct_audio',
-        components=[ins_audio, key_resp_audio, audio_icon, mic_icon, volume_slider, check_mic, audio_label, mic_label, mic_ok_label, mic_recording_msg, mic_retry_msg],
+        components=[ins_audio, key_resp_audio, device_text, audio_icon, mic_icon, audio_label, mic_label, volume_slider, volume_hint, check_mic, mic_ok_label, mic_recording_msg, mic_retry_msg, continue_text],
     )
     Instruct_audio.status = NOT_STARTED
     continueRoutine = True
@@ -1275,25 +1323,48 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None, test=False):
                 key_resp_audio.rt = _key_resp_audio_allKeys[-1].rt
                 continueRoutine = False
         
-        # --- Sound/Microphone check icons ---
+        # --- Sound/Microphone check and device selector ---
         if ins_audio.status == STARTED:
+            # Draw device selector
+            device_text.draw()
+            
+            # Draw sound/mic icons
             audio_icon.draw()
             mic_icon.draw()
             audio_label.draw()
             mic_label.draw()
             volume_slider.draw()
+            volume_hint.draw()
+            continue_text.draw()
             
             # Get all key presses at once and process
             all_keys = test_keys.getKeys(waitRelease=False, clear=True)
             for key_press in all_keys:
+                # Device selection keys (up/down arrows)
+                if key_press.name == 'up':
+                    current_device_idx = (current_device_idx - 1) % len(output_devices)
+                    selected_speaker_device = output_devices[current_device_idx]['index']
+                    device_text.text = f"Speaker: {output_devices[current_device_idx]['name']} @ {output_devices[current_device_idx]['sample_rate']} Hz"
+                    # Recreate test sound with new device
+                    test_sound = SoundDeviceSound(value='A', secs=0.5, volume=volume_slider.getRating() or 0.5)
+                    test_sound.setSound('A')
+                    print(f"Selected speaker: {output_devices[current_device_idx]['name']} (index {selected_speaker_device})")
+                elif key_press.name == 'down':
+                    current_device_idx = (current_device_idx + 1) % len(output_devices)
+                    selected_speaker_device = output_devices[current_device_idx]['index']
+                    device_text.text = f"Speaker: {output_devices[current_device_idx]['name']} @ {output_devices[current_device_idx]['sample_rate']} Hz"
+                    # Recreate test sound with new device
+                    test_sound = SoundDeviceSound(value='A', secs=0.5, volume=volume_slider.getRating() or 0.5)
+                    test_sound.setSound('A')
+                    print(f"Selected speaker: {output_devices[current_device_idx]['name']} (index {selected_speaker_device})")
                 # Volume adjustment keys
-                if key_press.name in ['right', 'up']:
+                elif key_press.name == 'right':
                     current_vol = volume_slider.getRating()
                     if current_vol is None:
                         current_vol = 0.5
                     current_vol = min(1.0, current_vol + 0.25)
                     volume_slider.setRating(current_vol)
-                elif key_press.name in ['left', 'down']:
+                elif key_press.name == 'left':
                     current_vol = volume_slider.getRating()
                     if current_vol is None:
                         current_vol = 0.5
@@ -2036,7 +2107,8 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None, test=False):
             #sounds
             soundfileName = thisTrial_2['soundfile']
             soundfilePath = findSoundPath(soundfile)
-            sound_re.setSound(soundfilePath, secs=4.0, hamming=True)
+            _sound_duration_re = 1.0 if test else 6.0
+            sound_re.setSound(soundfilePath, secs=_sound_duration_re, hamming=True)
             sound_re.setVolume(1.0, log=False)
             sound_re.seek(0)
 
